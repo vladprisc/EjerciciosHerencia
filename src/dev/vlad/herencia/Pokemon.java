@@ -1,9 +1,10 @@
 package dev.vlad.herencia;
 
-public class Pokemon {
-	String nombre;
-	int nivel;
-	int vida;
+public abstract class Pokemon {
+	protected String nombre;
+	protected int nivel;
+	protected int vida;
+	protected final int nivelMax = 100;
 	
 	public Pokemon() {
 		this.nombre = "PokemonDefault";
@@ -23,7 +24,19 @@ public class Pokemon {
 		System.out.println("Vida: " + vida);
 	}
 	
-	public void atacar() {
-		System.out.println("¡El Pokémon está atacando!");
+	public void curar() {
+		this.vida = 100;
+		System.out.println("¡El Pokémon se ha curado al máximo!");
 	}
+	
+	public void curar(int cantidad) {
+		this.vida = this.vida + cantidad;
+		if (this.vida > nivelMax) {
+	        this.vida = nivelMax;
+	    }
+		System.out.println("¡El Pokémon se ha curado " + cantidad +"!");
+	}
+	
+	public abstract void atacar();
+	
 }
